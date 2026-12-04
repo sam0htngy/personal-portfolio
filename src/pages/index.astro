@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+const github = 'https://github.com/sam0htngy';
+---
+<Layout title="Thomas Nguyen — Personal portfolio" description="Thomas Nguyen's personal portfolio. A growing collection of projects, experiments, and things in progress.">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="flex items-center justify-between gap-6">
+      <a href="#" class="wordmark" aria-label="Thomas Nguyen, home">thomas<span>nguyen</span><span class="brand-dot">.</span></a>
+      <nav aria-label="Main navigation" class="flex items-center gap-6 md:gap-9">
+        <a href="#work">Work</a><a href="#about">About</a><a class="nav-contact" href="#connect">Let’s connect <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="intro-heading">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="tiny-dot" aria-hidden="true"></span> A PERSONAL CORNER OF THE INTERNET</p>
+          <h1 id="intro-heading">Hello, I’m<br />Thomas<span class="heading-dot">.</span></h1>
+          <p class="hero-description">A place for the things I build,<br class="desktop-break" /> the ideas I explore, and what comes next.</p>
+          <div class="hero-actions flex flex-wrap items-center gap-7">
+            <a href="#work" class="button">Explore my work <span aria-hidden="true">↗</span></a>
+            <a href={github} class="text-link">Find me on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="art-coordinate">FIG. 01 — A WORK IN PROGRESS</span>
+          <div class="art-grid"></div>
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+          <div class="sphere"><div class="sphere-inner"></div></div>
+          <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">+</span>
+          <span class="art-caption">Always taking shape.</span>
+          <span class="art-index">TN / 001</span>
+        </div>
+        <div class="hero-bottom flex items-center justify-between gap-4"><span>Ideas → experiments → something real.</span><a href="#work">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
+      </section>
+
+      <section id="work" class="work-section" aria-labelledby="work-heading">
+        <div class="section-heading flex flex-wrap items-end justify-between gap-4">
+          <div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-heading">A little of what I’m building<span>.</span></h2></div>
+          <a href={`${github}?tab=repositories`} class="text-link">All repositories <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="project-card" href="https://github.com/sam0htngy/personal-portfolio">
+          <div class="project-preview" aria-hidden="true">
+            <div class="mini-browser"><div class="mini-bar"><i></i><i></i><i></i><span>thomas / portfolio</span></div><div class="mini-content"><span class="mini-label">A SPACE TO BUILD & EXPLORE</span><p>Hello,<br />world<span>↗</span></p><div class="mini-line"></div><span class="mini-footer">THOMAS NGUYEN <b>01—</b></span></div></div>
+            <span class="preview-note">THE FIRST CHAPTER</span>
+          </div>
+          <div class="project-details"><div class="flex items-center justify-between gap-4"><span class="project-kind">WEB / PERSONAL PROJECT</span><span class="status">In progress</span></div><h3>My corner of the web <span aria-hidden="true">↗</span></h3><p>A personal portfolio, built to grow alongside the projects and ideas it will hold.</p><div class="tags flex flex-wrap gap-2"><span>Astro</span><span>TypeScript</span><span>Tailwind CSS</span></div><span class="project-source">Explore the source <span aria-hidden="true">↗</span></span></div>
+        </a>
+        <p class="work-note"><span aria-hidden="true">↳</span> More projects will find a home here. For now, follow along on <a href={github}>GitHub</a>.</p>
+      </section>
+
+      <section id="about" class="about-section" aria-labelledby="about-heading"><p class="eyebrow">02 / BEHIND THE WORK</p><div><h2 id="about-heading">A portfolio that’s<br /><em>still unfolding.</em></h2><p>I’m Thomas Nguyen. This is my space to share projects, document the process, and give ideas room to take shape.</p><p>The site is just getting started. More about me and the work behind each project is on the way.</p></div><div class="about-stamp" aria-hidden="true"><span>BUILD. LEARN. REPEAT.</span><b>tn.</b><span>ONE IDEA AT A TIME</span></div></section>
+
+      <section id="connect" class="connect-section" aria-labelledby="connect-heading"><div><p class="eyebrow">03 / KEEP IN TOUCH</p><h2 id="connect-heading">Let’s cross paths<span>.</span></h2><p>See what I’m working on, or start a conversation on GitHub.</p></div><a href={github} class="button">Say hello on GitHub <span aria-hidden="true">↗</span></a></section>
+    </main>
+    <footer class="flex flex-wrap items-center justify-between gap-4"><span>© {new Date().getFullYear()} Thomas Nguyen</span><span>Made with intention. Built with Astro.</span><a href="#">Back to top <span aria-hidden="true">↑</span></a></footer>
+  </div>
+</Layout>
