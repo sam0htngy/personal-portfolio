@@ -23,8 +23,8 @@ Use Astro with TypeScript and Tailwind CSS. Astro suits content-focused pages an
 lets us add JavaScript selectively for interactive components. React components
 can be introduced where they add value.
 
-Astro is the current recommendation, not a previously confirmed requirement.
-Confirm the framework before scaffolding the application.
+Astro with TypeScript and Tailwind CSS was confirmed on December 4, 2026.
+The initial implementation is a static, single-page portfolio.
 
 ## Content and structure
 
@@ -155,7 +155,7 @@ services only when measured usage or new features justify them.
 
 ## Remaining choices
 
-- Confirm Astro or select another framework.
+- Expand the initial Astro front page when additional content is ready.
 - Choose the exact `.dev` domain and registrar.
 - Provide biography, project content, resume, and public contact links.
 - Choose the visual direction and signature interactions.
