@@ -16,11 +16,10 @@ Open **Workers & Pages → personal-portfolio → Settings → Build** to review
 | Root directory | `/` (repository root) |
 | Build command | `bun run build:cloudflare` |
 | Deploy command | `npx wrangler deploy` |
-| Static output directory | `dist` (detected from Astro) |
+| Static output directory | `dist` (configured in `wrangler.jsonc`) |
 
-The existing deploy command detects Astro and configures its Cloudflare
-integration inside the build environment. The repository itself produces static
-HTML and does not require a server adapter for local development.
+`wrangler.jsonc` deploys Astro's static output directly, including a custom 404
+fallback for unknown URLs. This site does not require a server adapter.
 
 Set these build variables:
 
