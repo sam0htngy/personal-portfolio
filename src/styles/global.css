@@ -298,57 +298,11 @@ h1 {
   flex: 1;
 }
 .badge {
-  display: grid;
-  place-items: center;
-  width: 31px;
-  height: 31px;
-  background: #436251;
-  clip-path: polygon(
-    25% 0,
-    75% 0,
-    100% 25%,
-    100% 75%,
-    75% 100%,
-    25% 100%,
-    0 75%,
-    0 25%
-  );
-}
-.badge i {
   display: block;
-  width: 21px;
-  height: 21px;
-  background: #b6b6a1;
-  border: 3px solid #e5dfb2;
-  transform: rotate(45deg);
-}
-.badge-2 i {
-  background: #868b9e;
-  border-color: #c4c6d0;
-}
-.badge-3 i {
-  background: #d2b54f;
-  border-color: #eee09b;
-}
-.badge-4 i {
-  background: #bd7861;
-  border-color: #ecc79b;
-}
-.badge-5 i {
-  background: #b0b5ac;
-  border-color: #e1e6ce;
-}
-.badge-6 i {
-  background: #8bbab5;
-  border-color: #cde5d1;
-}
-.badge-7 i {
-  background: #7998b6;
-  border-color: #d0e3e2;
-}
-.badge-8 i {
-  background: #a78caa;
-  border-color: #d7c3cb;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
 }
 .edition {
   font-size: 8px;
@@ -596,11 +550,6 @@ h3 {
     width: 24px;
     height: 24px;
   }
-  .badge i {
-    width: 16px;
-    height: 16px;
-    border-width: 2px;
-  }
   .badges {
     gap: 6px;
   }
@@ -683,10 +632,6 @@ h3 {
   .badge {
     width: 21px;
     height: 21px;
-  }
-  .badge i {
-    width: 14px;
-    height: 14px;
   }
   .card-hint {
     font-size: 9px;

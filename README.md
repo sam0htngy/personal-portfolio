@@ -39,7 +39,10 @@ Pokémon sprites are stored locally in `public/sprites`, sourced from
 [PokeAPI sprites](https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/versions/generation-iii/emerald).
 The trainer sprite comes from
 [pret/pokeemerald](https://github.com/pret/pokeemerald/blob/master/graphics/trainers/front_pics/brendan.png).
-Pokémon artwork belongs to its respective owners; the badges are CSS decorations.
+The eight Hoenn gym badges use the original Pokémon Emerald trainer-card sprites from
+[pret/pokeemerald](https://github.com/pret/pokeemerald/blob/master/graphics/trainer_card/badges.png),
+split into transparent PNGs in `public/sprites/badges` in gym order.
+Pokémon artwork belongs to its respective owners.
 
 ## Status
 

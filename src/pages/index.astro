@@ -6,6 +6,7 @@ const team = [
   { label: 'Experience', target: 'experience', pokemon: ['gardevoir', 'aggron'], type: 'fire' },
   { label: 'Projects', target: 'projects', pokemon: ['torkoal', 'manectric'], type: 'water' },
 ];
+const badges = ['Stone', 'Knuckle', 'Dynamo', 'Heat', 'Balance', 'Feather', 'Mind', 'Rain'];
 const github = 'https://github.com/sam0htngy';
 
 ---
@@ -31,7 +32,7 @@ const github = 'https://github.com/sam0htngy';
               <div class="trainer-portrait"><span class="portrait-label">PLAYER 01</span><div class="trainer-stage"><img src="/sprites/trainer.png" width="64" height="64" alt="Placeholder Pokémon Emerald trainer sprite" /></div><span class="trainer-caption">THOMAS<span>THE ADVENTURE CONTINUES</span></span></div>
             </div>
           </div>
-          <footer class="card-footer"><span>BADGES</span><div class="badges" aria-label="Eight decorative adventure badges">{Array.from({length: 8}, (_, i) => <span class={`badge badge-${i + 1}`} aria-hidden="true"><i></i></span>)}</div><span class="edition">EMERALD<br />EDITION</span></footer>
+          <footer class="card-footer"><span>BADGES</span><div class="badges" role="group" aria-label="Pokémon Emerald gym badges">{badges.map(name => <img class="badge" src={`/sprites/badges/${name.toLowerCase()}.png`} width="16" height="16" alt={`${name} Badge`} title={`${name} Badge`} />)}</div><span class="edition">EMERALD<br />EDITION</span></footer>
         </article>
       </div>
       <a class="scroll-cue" href="#about" aria-label="Scroll to About me">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
