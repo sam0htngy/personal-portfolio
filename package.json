@@ -10,7 +10,7 @@
     "dev": "astro dev --host 0.0.0.0",
     "check": "astro check",
     "build": "astro build",
-    "build:pages": "bun install --frozen-lockfile && bun run check && bun run build",
+    "build:cloudflare": "bun install --frozen-lockfile && bun run check && bun run build",
     "preview": "astro preview --host 0.0.0.0"
   },
   "dependencies": {

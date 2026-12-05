@@ -49,10 +49,10 @@ Pokémon artwork belongs to its respective owners.
 The front-page boilerplate is implemented. Add real project details, biography,
 and any additional public contact links before launch.
 
-For Cloudflare Pages, use `bun run build` as the build command and `dist` as the
-output directory. This static site does not need a server adapter.
+The portfolio is deployed with Cloudflare Workers Builds at
+[personal-portfolio.thomas-nguyen1701.workers.dev](https://personal-portfolio.thomas-nguyen1701.workers.dev).
+Pushes to `main` automatically build and deploy the site from GitHub.
 
-The repository is prepared for Git-connected Cloudflare Pages deployment. Follow
-[CLOUDFLARE.md](CLOUDFLARE.md) to connect the GitHub repository and configure the
-build. Run `bun run build:pages` locally to check the same build command.
-The Cloudflare account connection and first deployment are still pending.
+Run `bun run build:cloudflare` locally to install from the lockfile, check Astro
+and TypeScript, and generate the static site. See [CLOUDFLARE.md](CLOUDFLARE.md)
+for the connected repository, build settings, and deployment verification.

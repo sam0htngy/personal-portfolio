@@ -1,71 +1,71 @@
-# Cloudflare Pages deployment
+# Cloudflare deployment
 
-Deploy this repository as a Git-connected Pages project so pushes to `main`
-publish the portfolio and other branches get preview deployments.
+The portfolio is hosted by the `personal-portfolio` Cloudflare Worker at
+https://personal-portfolio.thomas-nguyen1701.workers.dev.
+Workers Builds connects `sam0htngy/personal-portfolio` on GitHub and automatically
+builds and deploys pushes to `main`.
 
-## Setup status
+## Build settings
 
-- The Cloudflare MCP connection can read the account and has Pages Write access.
-- The account currently has no Pages projects. Creating the Git-connected project
-  through the MCP failed with Cloudflare error `8000011`: an issue with the Pages
-  Git installation. No project or deployment was created.
-- Install or authorize the **Cloudflare Workers & Pages** GitHub app for
-  `sam0htngy/personal-portfolio` through **Workers & Pages → Create application →
-  Pages → Connect to Git**, then retry project creation with the settings below.
-  If the app is already installed, check its repository access and reconnect it.
-- `bun run build:pages` passes with Node.js `24.15.0` and Bun `1.3.0`, including
-  Astro checks and all six static pages (with `404.html`). Use `nvm use` before
-  running the build locally if your active Node version is older.
-- The build script and 404 page must be committed and pushed before a
-  Git-connected deployment can build the prepared local version.
+Open **Workers & Pages → personal-portfolio → Settings → Build** to review:
 
-## Connect the project
+| Setting | Value |
+| --- | --- |
+| Repository | `sam0htngy/personal-portfolio` |
+| Production branch | `main` |
+| Root directory | `/` (repository root) |
+| Build command | `bun run build:cloudflare` |
+| Deploy command | `npx wrangler deploy` |
+| Static output directory | `dist` (detected from Astro) |
 
-1. Sign in at https://dash.cloudflare.com/ and open **Workers & Pages**.
-2. Create a **Pages** project and choose **Connect to Git** / **Import an existing
-   Git repository**. Select GitHub and authorize access to
-   `sam0htngy/personal-portfolio`.
-3. Use these build settings:
+The existing deploy command detects Astro and configures its Cloudflare
+integration inside the build environment. The repository itself produces static
+HTML and does not require a server adapter for local development.
 
-   | Setting | Value |
-   | --- | --- |
-   | Project name | `thomas-nguyen-portfolio` (or another available name) |
-   | Production branch | `main` |
-   | Framework preset | Astro |
-   | Root directory | Repository root (leave blank) |
-   | Build command | `bun run build:pages` |
-   | Build output directory | `dist` |
-   | Build system | Latest available |
+Set these build variables:
 
-4. Set these build environment variables for both production and previews:
+| Variable | Value |
+| --- | --- |
+| `NODE_VERSION` | `24.15.0` |
+| `BUN_VERSION` | `1.3.0` |
+| `SKIP_DEPENDENCY_INSTALL` | `true` |
 
-   | Variable | Value |
-   | --- | --- |
-   | `NODE_VERSION` | `24.15.0` |
-   | `BUN_VERSION` | `1.3.0` |
-   | `SKIP_DEPENDENCY_INSTALL` | `true` |
+`build:cloudflare` installs dependencies with `bun install --frozen-lockfile`,
+checks Astro and TypeScript, and builds all six static pages, including
+`404.html`. Skipping automatic dependency installation avoids installing twice.
+Keep Node aligned with `.nvmrc` and Bun aligned with the version used to maintain
+`bun.lock`.
 
-   `build:pages` installs dependencies from the committed lockfile, checks Astro
-   and TypeScript, and builds the static site. Skipping Cloudflare's automatic
-   dependency install avoids installing twice.
+## Local development and verification
 
-5. Save and deploy. Cloudflare assigns an available `*.pages.dev` address.
-6. Open the site and check the trainer card, contact links, experience pages,
-   back links, and an unknown URL (which should show the 404 page).
+```sh
+nvm use
+bun run dev
+```
 
-## Updates and custom domains
+Open http://localhost:4321 for live local changes. To check the production build:
 
-- Push to `main` to publish a production update.
-- Enable branch previews to review feature branches before merging.
-- Review build logs and deployment status in the Pages dashboard.
-- Add a purchased domain later under the project's **Custom domains** tab.
-- This project has no server functions, environment secrets, or paid bindings.
-- Keep `NODE_VERSION` aligned with `.nvmrc` and the Bun version aligned with the
-  version used to maintain `bun.lock`.
+```sh
+bun run build:cloudflare
+bun run preview
+```
+
+## Publishing updates
+
+1. Commit changes and push to `main`.
+2. In **Workers & Pages → personal-portfolio → Deployments**, confirm the build
+   for that commit succeeds. Review its logs if it fails.
+3. Open the public URL and check the trainer card, navigation, experience pages,
+   back links, images, and mobile layout.
+4. Open an unknown URL and confirm it returns the custom 404 page.
+
+Local changes and feature-branch commits do not update the production site until
+they reach `main`. Add a purchased domain later under the Worker's **Settings →
+Domains & Routes**.
 
 ## References
 
-- [Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/)
-- [Build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/)
-- [Build image and version overrides](https://developers.cloudflare.com/pages/configuration/build-image/)
-- [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+- [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/)
+- [Build image and version overrides](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
+- [Astro on Workers](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/)
+- [Custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
