@@ -1,0 +1,38 @@
+export const experience = [
+  {
+    role: 'Product Development Engineer Intern',
+    company: 'Solidigm',
+    slug: 'solidigm',
+    employment: 'Internship',
+    dates: 'Sep 2026 – Present',
+    location: 'Rancho Cordova, California, United States · On-site',
+    description: 'System Product Development team',
+  },
+  {
+    role: 'Software Engineer Intern',
+    company: 'Juniper Networks/HPE',
+    slug: 'juniper-networks',
+    employment: 'Internship',
+    dates: 'Jun 2026 – Sep 2026',
+    location: 'Sunnyvale, California, United States · Hybrid',
+    description: 'YgNMI/Manageability team',
+  },
+  {
+    role: 'Software Engineer Intern',
+    company: 'Niles Biological',
+    slug: 'niles-biological',
+    employment: 'Contract',
+    dates: 'Sep 2025 – May 2026',
+    location: 'Sacramento, California, United States · Remote',
+    description: 'Redesigned the website and added staff dashboard features to support sales of dissecting kits to universities and schools.',
+  },
+  {
+    role: 'Software Engineer Intern',
+    company: 'The Break',
+    slug: 'the-break',
+    employment: '',
+    dates: 'Oct 2024 – Jan 2025',
+    location: 'San Diego, California, United States · Remote',
+    description: 'News website for UC San Diego.',
+  },
+];

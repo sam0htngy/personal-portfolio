@@ -23,10 +23,21 @@ bun run preview # Preview the production build
 
 ## Front page
 
-- Introduction with a CSS illustration and reduced-motion support.
-- A featured card linking to this portfolio's source code.
-- An introductory about section, ready for a fuller biography.
-- GitHub contact links using the account recorded in `PLAN.md`.
+- A centered, Emerald-inspired trainer card on a charcoal background.
+- Three Pokémon-pair links to About Me, Experience, and Projects.
+- Responsive pixel-art sprites, decorative badges, and reduced-motion support.
+- A featured project linking to this portfolio's source code and a GitHub profile link.
+
+The team is configured at the top of `src/pages/index.astro`. The selected team is Sceptile,
+Gardevoir, Torkoal, Altaria, Aggron, and Manectric. The Brendan sprite is a placeholder
+for Thomas's custom character. Biography and experience content still need to be
+provided.
+
+Pokémon sprites are stored locally in `public/sprites`, sourced from
+[PokeAPI sprites](https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/versions/generation-iii/emerald).
+The trainer sprite comes from
+[pret/pokeemerald](https://github.com/pret/pokeemerald/blob/master/graphics/trainers/front_pics/brendan.png).
+Pokémon artwork belongs to its respective owners; the badges are CSS decorations.
 
 ## Status
 

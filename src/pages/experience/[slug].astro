@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { experience } from '../../data/experience';
+export function getStaticPaths() {
+  return experience.map(job => ({ params: { slug: job.slug }, props: { job } }));
+}
+const { job } = Astro.props;
+---
+<Layout title={`${job.role} at ${job.company} — Thomas Nguyen`} description={`${job.role} at ${job.company}. ${job.description}`}>
+  <main class="journal role-page">
+    <a class="text-link" href="/#experience">← Back to experience</a>
+    <article class="role-detail">
+      <p class="section-number">THE JOURNEY / {job.company.toUpperCase()}</p>
+      <h1>{job.role}</h1>
+      <p class="experience-company">{job.company}{job.employment && ` · ${job.employment}`}</p>
+      <p class="experience-meta">{job.dates}<br />{job.location}</p>
+      <section aria-labelledby="role-overview">
+        <h2 id="role-overview">About the role<span>.</span></h2>
+        <p>{job.description}</p>
+      </section>
+    </article>
+  </main>
+</Layout>
