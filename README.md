@@ -47,7 +47,12 @@ Pokémon artwork belongs to its respective owners.
 ## Status
 
 The front-page boilerplate is implemented. Add real project details, biography,
-and any additional public contact links before launch. No deployment is configured.
+and any additional public contact links before launch.
 
 For Cloudflare Pages, use `bun run build` as the build command and `dist` as the
 output directory. This static site does not need a server adapter.
+
+The repository is prepared for Git-connected Cloudflare Pages deployment. Follow
+[CLOUDFLARE.md](CLOUDFLARE.md) to connect the GitHub repository and configure the
+build. Run `bun run build:pages` locally to check the same build command.
+The Cloudflare account connection and first deployment are still pending.
