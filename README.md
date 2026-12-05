@@ -4,7 +4,8 @@ A personal portfolio website to showcase my projects and share more about me.
 
 ## Development
 
-Built with Astro, TypeScript, and Tailwind CSS. Install [Bun](https://bun.sh), then run:
+Built with Astro, TypeScript, and Tailwind CSS. Use Node.js 24.15.0 (pinned in
+`.nvmrc`; Astro requires Node.js 22.23.4 or newer) and install [Bun](https://bun.sh), then run:
 
 ```sh
 bun install
@@ -19,6 +20,7 @@ the shared document layout in `src/layouts/Layout.astro`, and the styles in
 bun run check   # Astro and TypeScript checks
 bun run build   # Generate the static website in dist/
 bun run preview # Preview the production build
+bun audit       # Check installed dependencies for known vulnerabilities
 ```
 
 ## Front page
