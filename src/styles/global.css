@@ -254,6 +254,8 @@ h1 {
   position: relative;
   width: 192px;
   height: 192px;
+  max-width: none;
+  aspect-ratio: 1;
   image-rendering: pixelated;
 }
 .trainer-caption {

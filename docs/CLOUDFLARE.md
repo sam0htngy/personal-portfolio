@@ -64,11 +64,16 @@ Domains & Routes**.
 
 ## Pokémon animation verification
 
-The Pokémon hover animations were released to production on December 6, 2026
-(commits `6fab9d9` through `27f77fb` on `main`) and verified live on
-`https://duckin.dev`. Sprite and script URLs are same-origin paths, so the built
-site works on the custom domain and the Workers subdomain without hardcoded
-hostnames. No route or DNS changes were needed.
+The Pokémon animations, mobile-refresh replay, and caching headers (`public/_headers`)
+are verified on `https://duckin.dev`. Sprite and script URLs are same-origin paths,
+so the built site works on the custom domain and the Workers subdomain without
+hardcoded hostnames. No route or DNS changes were needed.
+
+`public/_headers` configures long-term `immutable` caching for `/_astro/*` and
+`max-age=86400, stale-while-revalidate=604800` for `/sprites/*` and
+`/favicon.svg`, while keeping HTML routes at `max-age=0, must-revalidate`.
+`astro.config.mjs` sets `build.inlineStylesheets: 'always'` to eliminate
+render-blocking stylesheet requests.
 
 Pushing to `main` still triggers a production deployment, so get Thomas's approval
 before pushing. Verify locally first:
@@ -85,8 +90,9 @@ After the Workers Build finishes, run the same browser suite against the live si
 BASE_URL=https://duckin.dev bunx playwright test
 ```
 
-The suite covers the six sprites, focus, touch, reduced motion, loading failures,
-disabled JavaScript, responsive slot bounds, asset responses, and the custom 404.
+The suite covers the six sprites, mobile refresh replay, focus, touch, reduced
+motion, loading failures, disabled JavaScript, responsive slot and trainer
+aspect-ratio bounds, asset responses and cache headers, and the custom 404.
 Without `BASE_URL`, it starts local Wrangler (`wrangler dev --local`) instead.
 
 ## References

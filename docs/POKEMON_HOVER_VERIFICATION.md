@@ -65,13 +65,29 @@ build within about a minute. Results on the live site:
 
 Re-run the live check with `BASE_URL=https://duckin.dev bunx playwright test`.
 
-## Revision 2: first-launch intro (local verification only)
+## Revision 2: mobile refresh replay and Lighthouse optimizations
 
-Touch devices have no hover, so they never saw the animations. Revision 2 plays
-every Pokémon together for one loop on the first page load of a browser session,
-on all input types. Added tests (17 total, all passing on local Wrangler) cover the
-simultaneous start and return to idle, once-per-session behavior across reload,
-touch-only devices, reduced motion (flag not consumed), blocked sheets (flag not
-consumed, idle art visible), and hover taking over mid-intro. Existing tests start
-as a returning visitor through a session flag. Inline script size is 1,811 bytes
-(776 gzip). This revision has not been pushed or deployed.
+Touch devices and narrow mobile viewports have no hover, so Revision 2 plays
+all six Pokémon together for one loop on launch: once per browser session on
+desktop (`(hover: hover)` above `700px`), and on every page load, refresh, and
+`pageshow` restore on mobile or touch-primary devices (`(hover: none)` or
+`max-width: 700px`).
+
+Added optimizations (`public/_headers`, `build.inlineStylesheets: 'always'`,
+`max-width: none; aspect-ratio: 1` on `.trainer-stage img`, `fetchpriority="high"`
+on the trainer sprite, and an aligned `aria-label` on `.scroll-cue`) resolved
+the squashed trainer image, render-blocking stylesheets, accessible label mismatch,
+and static-asset caching.
+
+Local verification before deployment:
+- `bun run build:cloudflare`: 0 errors, 0 warnings, 0 hints.
+- `bun run test`: all 17 Playwright tests passed against local Wrangler, covering
+  the intro, repeated mobile refreshes (including when the desktop session flag
+  is already set), first-tap touch navigation, 1:1 trainer sprite aspect ratio at
+  all breakpoints, and `max-age=86400` cache headers on animated sheets.
+- `wrangler deploy --dry-run`: packaged 37 static assets cleanly with `_headers`.
+- Lighthouse 13.7.0 (local Wrangler): **100 / 100 / 100 / 100** (Performance,
+  Accessibility, Best Practices, SEO) on both mobile (`0.6 s` FCP, `1.1 s` LCP,
+  `0 ms` TBT, `0` CLS) and desktop (`0.2 s` FCP, `0.3 s` LCP, `0 ms` TBT, `0`
+  CLS), with `image-aspect-ratio`, `label-content-name-mismatch`,
+  `render-blocking-insight`, and `network-dependency-tree-insight` all passing.

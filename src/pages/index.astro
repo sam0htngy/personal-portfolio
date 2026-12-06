@@ -31,13 +31,13 @@ const github = 'https://github.com/sam0htngy';
                   </a>
                 ))}
               </nav>
-              <div class="trainer-portrait"><span class="portrait-label">PLAYER 01</span><div class="trainer-stage"><img src="/sprites/trainer.png" width="64" height="64" alt="Placeholder Pokémon Emerald trainer sprite" /></div><span class="trainer-caption">THOMAS<span>THE ADVENTURE CONTINUES</span></span></div>
+              <div class="trainer-portrait"><span class="portrait-label">PLAYER 01</span><div class="trainer-stage"><img src="/sprites/trainer.png" width="64" height="64" fetchpriority="high" loading="eager" alt="Placeholder Pokémon Emerald trainer sprite" /></div><span class="trainer-caption">THOMAS<span>THE ADVENTURE CONTINUES</span></span></div>
             </div>
           </div>
           <footer class="card-footer"><span>BADGES</span><div class="badges" role="group" aria-label="Pokémon Emerald gym badges">{badges.map(name => <img class="badge" src={`/sprites/badges/${name.toLowerCase()}.png`} width="16" height="16" alt={`${name} Badge`} title={`${name} Badge`} />)}</div><span class="edition">EMERALD<br />EDITION</span></footer>
         </article>
       </div>
-      <a class="scroll-cue" href="#about" aria-label="Scroll to About me">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+      <a class="scroll-cue" href="#about" aria-label="Scroll to explore About me">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
     </section>
     <div class="journal">
       <section id="about" class="journal-section" aria-labelledby="about-title"><div class="section-number">01 / TRAINER PROFILE</div><div><h2 id="about-title">About me<span>.</span></h2><p>Hi I'm Thomas Nguyen. Currently doing a winter internship as a Product Developement Engineer Intern @ Soildigm. I'm interested in infrastructure engineering, the creation of internal tools, video games, and experimenting with the homelab.</p><div class="contact-links"><a class="text-link" href={github}>GitHub <span aria-hidden="true">↗</span></a><a class="text-link" href="https://www.linkedin.com/in/samothnguyen">LinkedIn <span aria-hidden="true">↗</span></a><a class="text-link" href="mailto:t.work1701@gmail.com">t.work1701@gmail.com <span aria-hidden="true">↗</span></a></div></div></section>

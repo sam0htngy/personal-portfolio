@@ -88,6 +88,12 @@ test('touch follows the link on first tap and stays static', async ({ browser })
   await page.goto(baseURL);
   await page.locator('.pokemon-slot').first().tap();
   await expect(page).toHaveURL(/#about$/);
+  // Wait for the mobile on-load intro loop to run and finish, then confirm tapping stays static.
+  await expect(page.locator('.pokemon-animation').first()).not.toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.pokemon-animation').first()).toHaveCSS('animation-name', 'none', { timeout: 6000 });
+  await expect(page.locator('.pokemon-slot img').first()).toHaveCSS('opacity', '1');
+  await page.locator('.pokemon-slot').first().tap();
+  await expect(page.locator('.pokemon-animation').first()).toHaveCSS('animation-name', 'none');
   await expect(page.locator('.pokemon-slot img').first()).toHaveCSS('opacity', '1');
   await context.close();
 });
@@ -126,6 +132,9 @@ test('animation frames fit slots at desktop and narrow breakpoints', async ({ pa
   for (const width of [1280, 700, 440, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
+    const trainerBox = await page.locator('.trainer-stage img').boundingBox();
+    expect(trainerBox).not.toBeNull();
+    expect(Math.abs(trainerBox!.width - trainerBox!.height)).toBeLessThan(0.5);
     for (const slot of await page.locator('.pokemon-slot').all()) {
       const bounds = await slot.boundingBox();
       const frame = await slot.locator('.pokemon-frame').boundingBox();
@@ -163,6 +172,7 @@ test('Cloudflare serves assets and navigation on a custom-domain Host', async ({
     const asset = await request.get(`/sprites/animated/${name}.png`, { headers: { Host: 'duckin.dev' } });
     expect(asset.status()).toBe(200);
     expect(asset.headers()['content-type']).toContain('image/png');
+    expect(asset.headers()['cache-control']).toContain('max-age=86400');
   }
   expect((await request.get('/experience/solidigm/')).status()).toBe(200);
   expect((await request.get('/missing-sprite-test')).status()).toBe(404);
@@ -195,16 +205,32 @@ test('intro: plays once per session and not again on reload', async ({ page }) =
   await expect(page.locator('.pokemon-animation').first()).toHaveCSS('animation-name', 'none');
 });
 
-test('intro: plays on touch-only devices without any hover', async ({ browser }) => {
+test('intro: plays on mobile on first load and replays after every refresh', async ({ browser }) => {
   const context = await browser.newContext({ isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto(baseURL);
   expect(await page.evaluate(() => matchMedia('(hover: hover)').matches)).toBe(false);
-  for (const animation of await page.locator('.pokemon-animation').all()) {
-    await expect(animation).not.toHaveCSS('animation-name', 'none');
-  }
-  await expect(page.locator('.pokemon-slot img').first()).toHaveCSS('opacity', '0');
-  await expect(page.locator('.pokemon-animation').first()).toHaveCSS('animation-name', 'none', { timeout: 6000 });
+
+  const assertMobileIntroCycle = async () => {
+    for (const animation of await page.locator('.pokemon-animation').all()) {
+      await expect(animation).not.toHaveCSS('animation-name', 'none');
+    }
+    await expect(page.locator('.pokemon-slot img').first()).toHaveCSS('opacity', '0');
+    for (const animation of await page.locator('.pokemon-animation').all()) {
+      await expect(animation).toHaveCSS('animation-name', 'none', { timeout: 6000 });
+    }
+    for (const image of await page.locator('.pokemon-slot img').all()) {
+      await expect(image).toHaveCSS('opacity', '1');
+    }
+  };
+
+  await assertMobileIntroCycle();
+  await page.reload();
+  await assertMobileIntroCycle();
+  // Even if the desktop session flag was previously set, mobile still replays on refresh.
+  await page.evaluate(() => sessionStorage.setItem('pokemon-intro-played', 'true'));
+  await page.reload();
+  await assertMobileIntroCycle();
   await context.close();
 });
 
