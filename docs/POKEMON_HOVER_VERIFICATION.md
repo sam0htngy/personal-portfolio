@@ -1,7 +1,7 @@
 # Pokémon hover animation verification
 
-Verified locally on December 6, 2026. No push or production deployment was made
-for this feature. Production release requires Thomas's approval.
+Verified locally and on production on December 6, 2026. Released to `main` after
+Thomas's approval and deployed by Cloudflare Workers Builds.
 
 ## Implementation
 
@@ -53,10 +53,14 @@ Mutation verification also inverted the reduced-motion loading guard temporarily
 The hover test correctly failed. The original guard was restored before the
 final successful build and test run.
 
-## Production boundary
+## Production verification
 
-The existing https://duckin.dev site returned HTTP 200 with Cloudflare response
-headers. The new feature has been verified only on the local Cloudflare runtime;
-it has not been published to or tested live on duckin.dev. After explicit release
-approval, confirm the custom domain's Worker mapping, deploy through the existing
-pipeline, and repeat hover/focus/mobile checks on the live domain.
+After the push to `main` (`27f77fb`), https://duckin.dev began serving the new
+build within about a minute. Results on the live site:
+
+- All 11 Playwright tests passed with `BASE_URL=https://duckin.dev`.
+- All six sprite sheets returned HTTP 200 with `image/png` on both
+  `duckin.dev` and the `personal-portfolio.thomas-nguyen1701.workers.dev`
+  address, and unknown URLs returned the custom 404 page.
+
+Re-run the live check with `BASE_URL=https://duckin.dev bunx playwright test`.

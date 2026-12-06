@@ -1,6 +1,6 @@
 # Pokémon hover animation specification
 
-Status: implemented locally; production release requires Thomas’s approval.
+Status: implemented and released to production (duckin.dev) on December 6, 2026.
 
 ## Goal
 
