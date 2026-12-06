@@ -1,7 +1,15 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 
 // Contexts created with browser.newContext() do not inherit the config baseURL.
 const baseURL = process.env.BASE_URL ?? 'http://localhost:8787';
+
+// The first-launch intro plays once per session. Existing tests assert the resting
+// state, so they start as a returning visitor; the intro tests start fresh.
+const markIntroPlayed = (target: Page | BrowserContext) =>
+  target.addInitScript(() => sessionStorage.setItem('pokemon-intro-played', 'true'));
+test.beforeEach(async ({ page }, info) => {
+  if (!info.title.startsWith('intro:')) await markIntroPlayed(page);
+});
 
 test('each sprite animates only on hover and resets when leaving', async ({ page }) => {
   await page.goto('/');
@@ -62,6 +70,7 @@ test('failed sheets preserve visible idle artwork', async ({ page }) => {
 
 test('without JavaScript the six idle images and links work', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
+  await markIntroPlayed(context);
   const page = await context.newPage();
   await page.goto(baseURL);
   await expect(page.locator('.pokemon-slot img')).toHaveCount(6);
@@ -74,6 +83,7 @@ test('without JavaScript the six idle images and links work', async ({ browser }
 
 test('touch follows the link on first tap and stays static', async ({ browser }) => {
   const context = await browser.newContext({ isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } });
+  await markIntroPlayed(context);
   const page = await context.newPage();
   await page.goto(baseURL);
   await page.locator('.pokemon-slot').first().tap();
@@ -98,6 +108,7 @@ test('hybrid input uses pointer type rather than sticky CSS hover', async ({ pag
 
 test('a secondary mouse works on touch-primary devices after reduced motion changes', async ({ browser }) => {
   const context = await browser.newContext({ isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+  await markIntroPlayed(context);
   const page = await context.newPage();
   await page.goto(baseURL);
   const slot = page.locator('.pokemon-slot').first();
@@ -155,4 +166,75 @@ test('Cloudflare serves assets and navigation on a custom-domain Host', async ({
   }
   expect((await request.get('/experience/solidigm/')).status()).toBe(200);
   expect((await request.get('/missing-sprite-test')).status()).toBe(404);
+});
+
+const names = ['sceptile', 'altaria', 'gardevoir', 'aggron', 'torkoal', 'manectric'];
+
+test('intro: every Pokémon animates together on first launch, then returns to idle', async ({ page }) => {
+  await page.goto('/');
+  const animations = page.locator('.pokemon-animation');
+  for (const animation of await animations.all()) {
+    await expect(animation).not.toHaveCSS('animation-name', 'none');
+  }
+  await expect(page.locator('.pokemon-slot img').first()).toHaveCSS('opacity', '0');
+  for (const animation of await animations.all()) {
+    await expect(animation).toHaveCSS('animation-name', 'none', { timeout: 6000 });
+  }
+  for (const image of await page.locator('.pokemon-slot img').all()) {
+    await expect(image).toHaveCSS('opacity', '1');
+  }
+  expect(names).toHaveLength(await page.locator('.pokemon-slot').count());
+});
+
+test('intro: plays once per session and not again on reload', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.pokemon-animation').first()).not.toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.pokemon-animation').first()).toHaveCSS('animation-name', 'none', { timeout: 6000 });
+  await page.reload();
+  await expect(page.locator('.pokemon-slot[data-ready]')).toHaveCount(6);
+  await expect(page.locator('.pokemon-animation').first()).toHaveCSS('animation-name', 'none');
+});
+
+test('intro: plays on touch-only devices without any hover', async ({ browser }) => {
+  const context = await browser.newContext({ isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.goto(baseURL);
+  expect(await page.evaluate(() => matchMedia('(hover: hover)').matches)).toBe(false);
+  for (const animation of await page.locator('.pokemon-animation').all()) {
+    await expect(animation).not.toHaveCSS('animation-name', 'none');
+  }
+  await expect(page.locator('.pokemon-slot img').first()).toHaveCSS('opacity', '0');
+  await expect(page.locator('.pokemon-animation').first()).toHaveCSS('animation-name', 'none', { timeout: 6000 });
+  await context.close();
+});
+
+test('intro: stays static with reduced motion and does not consume the session flag', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto(baseURL);
+  await page.waitForTimeout(500);
+  await expect(page.locator('.pokemon-animation').first()).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.pokemon-slot img').first()).toHaveCSS('opacity', '1');
+  expect(await page.evaluate(() => sessionStorage.getItem('pokemon-intro-played'))).toBeNull();
+  await context.close();
+});
+
+test('intro: failed sheets keep idle artwork visible and retry on the next visit', async ({ page }) => {
+  await page.route('**/sprites/animated/*.png', route => route.abort());
+  await page.goto('/');
+  await page.waitForTimeout(500);
+  await expect(page.locator('.pokemon-slot img').first()).toHaveCSS('opacity', '1');
+  await expect(page.locator('.pokemon-animation').first()).toHaveCSS('animation-name', 'none');
+  expect(await page.evaluate(() => sessionStorage.getItem('pokemon-intro-played'))).toBeNull();
+});
+
+test('intro: hovering during the intro keeps that Pokémon looping afterwards', async ({ page }) => {
+  await page.goto('/');
+  const slot = page.locator('.pokemon-slot').first();
+  await expect(slot.locator('.pokemon-animation')).not.toHaveCSS('animation-name', 'none');
+  await slot.hover();
+  await page.waitForTimeout(3500);
+  await expect(slot.locator('.pokemon-animation')).not.toHaveCSS('animation-name', 'none');
+  await page.locator('h1').hover();
+  await expect(slot.locator('.pokemon-animation')).toHaveCSS('animation-name', 'none');
 });

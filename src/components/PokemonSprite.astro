@@ -18,24 +18,63 @@ const sprite = pokemon[name];
 <script>
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const hoverAvailable = matchMedia('(any-hover: hover)');
-  const slots = document.querySelectorAll<HTMLElement>('.pokemon-slot[data-sheet]');
+  const primaryHover = matchMedia('(hover: hover)');
+  const mobileViewport = matchMedia('(max-width: 700px)');
+  const slots = [...document.querySelectorAll<HTMLElement>('.pokemon-slot[data-sheet]')];
 
-  async function prepare(slot: HTMLElement) {
-    if (reducedMotion.matches || slot.dataset.loading || slot.dataset.ready) return;
+  // One shared load per slot, so hover, focus and the intro never fetch a sheet twice.
+  const loads = new Map<HTMLElement, Promise<void>>();
+
+  function prepare(slot: HTMLElement): Promise<void> {
     const source = slot.dataset.sheet;
-    if (!source) return;
-    slot.dataset.loading = 'true';
-    const image = new Image();
-    image.src = source;
-    try {
-      await image.decode();
-      slot.style.setProperty('--sprite-sheet', `url("${source}")`);
-      slot.dataset.ready = 'true';
-    } catch {
-      // The original image remains visible if the decorative sheet cannot load.
-    } finally {
-      delete slot.dataset.loading;
+    if (reducedMotion.matches || slot.dataset.ready || !source) return Promise.resolve();
+    let load = loads.get(slot);
+    if (!load) {
+      load = (async () => {
+        const image = new Image();
+        image.src = source;
+        try {
+          await image.decode();
+          slot.style.setProperty('--sprite-sheet', `url("${source}")`);
+          slot.dataset.ready = 'true';
+        } catch {
+          // The original image remains visible if the decorative sheet cannot load.
+        } finally {
+          loads.delete(slot);
+        }
+      })();
+      loads.set(slot, load);
     }
+    return load;
+  }
+
+  // Desktop plays one full-team loop on the first load of a session (hover handles
+  // subsequent views). Mobile and touch devices have no hover, so they replay the
+  // intro on every page load, refresh, and back-forward cache restore.
+  const introKey = 'pokemon-intro-played';
+  const replayEveryLoad = () => !primaryHover.matches || mobileViewport.matches;
+  const introPlayed = () => {
+    try { return sessionStorage.getItem(introKey) === 'true'; } catch { return false; }
+  };
+  let introTimer: ReturnType<typeof setTimeout> | undefined;
+  const stopIntro = () => {
+    clearTimeout(introTimer);
+    slots.forEach(slot => { delete slot.dataset.intro; });
+  };
+
+  async function playIntro() {
+    if (reducedMotion.matches || (!replayEveryLoad() && introPlayed())) return;
+    await Promise.all(slots.map(prepare));
+    const ready = slots.filter(slot => slot.dataset.ready);
+    if (reducedMotion.matches || !ready.length) return;
+    if (!replayEveryLoad()) {
+      try { sessionStorage.setItem(introKey, 'true'); } catch { /* private mode: replay next load */ }
+    }
+    stopIntro();
+    void document.body.offsetWidth;
+    ready.forEach(slot => { slot.dataset.intro = 'true'; });
+    // Safety net: the longest source loop is about 2.5 seconds.
+    introTimer = setTimeout(stopIntro, 4000);
   }
 
   function prepareEligible() {
@@ -46,9 +85,16 @@ const sprite = pokemon[name];
   }
 
   // Wait for initial images before fetching the optional animation sheets.
-  if (document.readyState === 'complete') prepareEligible();
-  else window.addEventListener('load', prepareEligible, { once: true });
-  reducedMotion.addEventListener('change', prepareEligible);
+  const start = () => { prepareEligible(); void playIntro(); };
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && replayEveryLoad()) void playIntro();
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) stopIntro();
+    prepareEligible();
+  });
   hoverAvailable.addEventListener('change', prepareEligible);
   document.querySelectorAll('.team-column').forEach(link => {
     link.addEventListener('focusin', () => {
@@ -56,6 +102,8 @@ const sprite = pokemon[name];
     });
   });
   slots.forEach(slot => {
+    // Each Pokémon returns to its idle image when its own loop finishes.
+    slot.addEventListener('animationend', () => { delete slot.dataset.intro; });
     slot.addEventListener('pointerenter', event => {
       if (event.pointerType === 'mouse' || (event.pointerType === 'pen' && event.buttons === 0)) {
         slot.dataset.hovered = 'true';

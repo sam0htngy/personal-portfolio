@@ -53,7 +53,9 @@ split into transparent PNGs in `public/sprites/badges` in gym order.
 Pokémon artwork belongs to its respective owners.
 
 All six Pokémon use locally hosted Emerald sprite-sheet animations on hover and
-paired keyboard focus. Touch, reduced motion, failed animation loads, and disabled
+paired keyboard focus, and all play together for one loop on launch—once per
+session on desktop and on every load or refresh on mobile and touch devices.
+Touch, reduced motion, failed animation loads, and disabled
 JavaScript retain static sprites. See [sprite sources and export instructions](assets/pokemon/README.md)
 for the pinned PokeAPI assets and conversion tests. Install the test browser once
 with `bunx playwright install chromium`, then run `bun run build && bun run test`.

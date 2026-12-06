@@ -26,11 +26,18 @@
   .pokemon-frame { width: min(79px, 100%); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* First-launch intro: one loop per Pokémon. Declared before the hover/focus
+     rule so an active hover or focus takes over with its infinite loop. */
+  .pokemon-slot[data-ready][data-intro] .pokemon-animation {
+    opacity: 1;
+    animation: var(--sprite-animation) var(--sprite-duration) steps(1, end) 1;
+  }
   .team-column:focus-visible .pokemon-slot[data-ready] .pokemon-animation,
   .pokemon-slot[data-ready][data-hovered] .pokemon-animation {
     opacity: 1;
     animation: var(--sprite-animation) var(--sprite-duration) steps(1, end) infinite;
   }
+  .pokemon-slot[data-ready][data-intro] img,
   .team-column:focus-visible .pokemon-slot[data-ready] img,
   .pokemon-slot[data-ready][data-hovered] img { opacity: 0; }
 }

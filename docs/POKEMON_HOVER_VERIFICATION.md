@@ -64,3 +64,14 @@ build within about a minute. Results on the live site:
   address, and unknown URLs returned the custom 404 page.
 
 Re-run the live check with `BASE_URL=https://duckin.dev bunx playwright test`.
+
+## Revision 2: first-launch intro (local verification only)
+
+Touch devices have no hover, so they never saw the animations. Revision 2 plays
+every Pokémon together for one loop on the first page load of a browser session,
+on all input types. Added tests (17 total, all passing on local Wrangler) cover the
+simultaneous start and return to idle, once-per-session behavior across reload,
+touch-only devices, reduced motion (flag not consumed), blocked sheets (flag not
+consumed, idle art visible), and hover taking over mid-intro. Existing tests start
+as a returning visitor through a session flag. Inline script size is 1,811 bytes
+(776 gzip). This revision has not been pushed or deployed.

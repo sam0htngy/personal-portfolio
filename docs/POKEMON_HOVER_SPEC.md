@@ -72,16 +72,18 @@ the existing Emerald idle art and exported animation frames during visual review
 
 | Input or state | Required result |
 | --- | --- |
-| Page load / idle | All six original PNGs are visible; no sprite animation runs. |
+| Page load / idle | All six original PNGs are visible; no sprite animation runs until the intro or an interaction starts it. |
+| First launch / mobile refresh | After the page and all six sheets have loaded, every Pokémon plays one full loop at the same moment, then each returns to its idle image. Desktop (`(hover: hover)` above `700px`) plays once per browser session (`sessionStorage` key `pokemon-intro-played`), not on reload, with the flag set only when playback actually starts so a failed load retries next visit. Mobile and touch-primary sessions (`(hover: none)` or `max-width: 700px`) replay the intro on every page load, refresh, and `pageshow` restore. |
 | Hover a Pokémon slot with a hover-capable pointer | That Pokémon starts at frame one and loops while hovered. |
 | Move between slots | The old slot returns to its static image; the new slot starts from frame one. |
 | Hover the label or gap between slots | No Pokémon animation starts. |
 | Keyboard focus on a navigation link | Both Pokémon in that link animate; preserve the visible focus outline. |
 | Pointer leaves while the link has keyboard-visible focus | Focus keeps both animations active. |
 | No remaining hover or keyboard-visible focus | Restore the static image immediately and reset playback. |
-| Touch / non-hover pointer | Keep static sprites; the first tap follows the existing anchor link. |
-| Reduced motion enabled, including a live preference change | Keep static sprites and disable the existing image lift. |
-| Animation unavailable, not loaded, or JavaScript disabled | Keep the original PNG and working navigation. |
+| Touch / non-hover pointer | No hover animation; the first tap follows the existing anchor link. Touch devices see the animation through the intro on every page load and refresh. |
+| Reduced motion enabled, including a live preference change | Keep static sprites, skip the intro without consuming its session flag, stop a running intro, and disable the existing image lift. |
+| Animation unavailable, not loaded, or JavaScript disabled | Keep the original PNG and working navigation; the intro never hides an image whose sheet has not decoded. |
+| Hover or keyboard focus begins during the intro | The hover/focus loop takes over and continues after that Pokémon's intro loop ends. |
 
 Hover animation must not capture clicks, change link destinations, add tab stops,
 or introduce controls nested inside the navigation links. Preserve image alt
@@ -105,12 +107,21 @@ use a simple `steps()` animation only when the verified frame durations are equa
    marking that instance ready. Until then, keep the idle image visible. A failed
    request must never hide the fallback. Do not require a framework or animation
    package. Start loading eligible sheets after the initial idle images; skip
-   animation loading on reduced-motion or touch-only sessions where practical.
+   animation loading on reduced-motion sessions.
 4. Drive playback through CSS selectors for pointer-tracked slot hover and parent
    `:focus-visible`, gated by readiness and `prefers-reduced-motion: no-preference`.
    Track mouse/stylus hover with pointer events so touch cannot leave a sticky
    animation on hybrid devices; keyboard focus remains eligible independently.
    Removing the active state removes the animation and resets it.
+   An intro (`data-intro` on each slot) plays one loop per Pokémon once every
+   sheet has settled. On desktop (`(hover: hover)` above `700px`) it plays once
+   per session; on mobile and touch-primary sessions (`(hover: none)` or
+   `max-width: 700px`) it replays on every page load, refresh, and `pageshow`
+   restore. It is declared before the hover/focus rule so an active hover or
+   focus takes over, and `animationend` returns each slot to its idle image.
+   Hover, focus and the intro share one load per sheet. On touch-only sessions
+   the intro loads all six sheets (about 178 KiB), cached on refreshes via
+   `_headers`.
 5. Match the current image box dimensions at each breakpoint. Scale sheet frame
    positioning with the rendered box, preserve transparency and
    `image-rendering: pixelated`, and prevent clipping of any valid animation frame.
@@ -162,6 +173,12 @@ revisit sheet packing if this budget cannot be met without changing the artwork.
   layout and have no clipped motion, background rectangles, sheet bleed, or
   layout shifts. Inspect the largest extents of each animation, not just frame one.
 - Touch navigation works on the first tap without a persistent hover state.
+- On first launch of a session on desktop (`(hover: hover)` above `700px`), all six
+  Pokémon animate simultaneously, return to idle after one loop, and do not replay
+  on reload. On mobile and touch-primary sessions (`(hover: none)` or
+  `max-width: 700px`), all six Pokémon replay one simultaneous loop on every page
+  load, refresh, and `pageshow` restore, then return to idle. Reduced motion and
+  failed sheets skip the intro without hiding any image.
 - With reduced motion enabled before load or toggled while active, every Pokémon
   remains static; with JavaScript disabled or a sheet request blocked, idle images
   remain visible and the navigation still works.
