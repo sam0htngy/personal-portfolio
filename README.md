@@ -2,6 +2,12 @@
 
 A personal portfolio website to showcase my projects and share more about me.
 
+## Planning documents
+
+- [Portfolio plan](docs/PLAN.md)
+- [Front page ideas](docs/FRONT_PAGE_IDEAS.md)
+- [Pokémon hover animation specification](docs/POKEMON_HOVER_SPEC.md)
+
 ## Development
 
 Built with Astro, TypeScript, and Tailwind CSS. Use Node.js 24.15.0 (pinned in
