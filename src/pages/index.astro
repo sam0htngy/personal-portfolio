@@ -1,7 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PokemonSprite from '../components/PokemonSprite.astro';
+import type { PokemonName } from '../data/pokemon';
 import { experience } from '../data/experience';
-const team = [
+const team: { label: string; target: string; pokemon: PokemonName[]; type: string }[] = [
   { label: 'About me', target: 'about', pokemon: ['sceptile', 'altaria'], type: 'grass' },
   { label: 'Experience', target: 'experience', pokemon: ['gardevoir', 'aggron'], type: 'fire' },
   { label: 'Projects', target: 'projects', pokemon: ['torkoal', 'manectric'], type: 'water' },
@@ -24,7 +26,7 @@ const github = 'https://github.com/sam0htngy';
               <nav class="team" aria-label="Explore my portfolio">
                 {team.map(({ label, target, pokemon, type }, index) => (
                   <a class={`team-column ${type}`} href={`#${target}`} aria-label={label}>
-                    {pokemon.map(name => <div class="pokemon-slot"><img src={`/sprites/${name}.png`} width="64" height="64" alt={name.charAt(0).toUpperCase() + name.slice(1)} /><span class="slot-corner" aria-hidden="true">+</span></div>)}
+                    {pokemon.map(name => <PokemonSprite name={name} />)}
                     <span class="team-label"><span class="menu-arrow" aria-hidden="true">▸</span>{label}<span class="menu-index">0{index + 1}</span></span>
                   </a>
                 ))}

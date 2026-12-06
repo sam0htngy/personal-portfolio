@@ -1,0 +1,36 @@
+.pokemon-frame {
+  position: relative;
+  display: block;
+  width: min(104px, 100%);
+  aspect-ratio: 1;
+}
+.pokemon-frame img {
+  position: absolute;
+  left: var(--idle-left);
+  top: var(--idle-top);
+  width: 80%;
+  height: 80%;
+  image-rendering: pixelated;
+}
+.pokemon-animation {
+  position: absolute;
+  inset: 0;
+  background-image: var(--sprite-sheet);
+  background-size: var(--sheet-size);
+  background-repeat: no-repeat;
+  background-position: 0% 0%;
+  image-rendering: pixelated;
+  opacity: 0;
+}
+@media (max-width: 700px) {
+  .pokemon-frame { width: min(79px, 100%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .team-column:focus-visible .pokemon-slot[data-ready] .pokemon-animation,
+  .pokemon-slot[data-ready][data-hovered] .pokemon-animation {
+    opacity: 1;
+    animation: var(--sprite-animation) var(--sprite-duration) steps(1, end) infinite;
+  }
+  .team-column:focus-visible .pokemon-slot[data-ready] img,
+  .pokemon-slot[data-ready][data-hovered] img { opacity: 0; }
+}

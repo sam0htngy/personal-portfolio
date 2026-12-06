@@ -1,0 +1,71 @@
+---
+import { pokemon, type PokemonName } from '../data/pokemon';
+import '../styles/pokemon.css';
+import '../styles/pokemon.generated.css';
+
+interface Props { name: PokemonName }
+const { name } = Astro.props;
+const sprite = pokemon[name];
+---
+<div class="pokemon-slot" data-sheet={sprite.sheet}>
+  <span class="pokemon-frame" style={`--sprite-animation: pokemon-${name}; --sprite-duration: ${sprite.duration}ms; --sheet-size: ${sprite.columns * 100}% ${sprite.rows * 100}%; --idle-left: ${sprite.idleOffset[0] / sprite.frameSize * 100}%; --idle-top: ${sprite.idleOffset[1] / sprite.frameSize * 100}%`}>
+    <img src={sprite.idle} width="64" height="64" alt={sprite.name} />
+    <span class="pokemon-animation" aria-hidden="true"></span>
+  </span>
+  <span class="slot-corner" aria-hidden="true">+</span>
+</div>
+
+<script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const hoverAvailable = matchMedia('(any-hover: hover)');
+  const slots = document.querySelectorAll<HTMLElement>('.pokemon-slot[data-sheet]');
+
+  async function prepare(slot: HTMLElement) {
+    if (reducedMotion.matches || slot.dataset.loading || slot.dataset.ready) return;
+    const source = slot.dataset.sheet;
+    if (!source) return;
+    slot.dataset.loading = 'true';
+    const image = new Image();
+    image.src = source;
+    try {
+      await image.decode();
+      slot.style.setProperty('--sprite-sheet', `url("${source}")`);
+      slot.dataset.ready = 'true';
+    } catch {
+      // The original image remains visible if the decorative sheet cannot load.
+    } finally {
+      delete slot.dataset.loading;
+    }
+  }
+
+  function prepareEligible() {
+    if (hoverAvailable.matches) slots.forEach(prepare);
+    else document.querySelectorAll('.team-column:focus-visible .pokemon-slot, .pokemon-slot[data-hovered]').forEach(slot => {
+      if (slot instanceof HTMLElement) void prepare(slot);
+    });
+  }
+
+  // Wait for initial images before fetching the optional animation sheets.
+  if (document.readyState === 'complete') prepareEligible();
+  else window.addEventListener('load', prepareEligible, { once: true });
+  reducedMotion.addEventListener('change', prepareEligible);
+  hoverAvailable.addEventListener('change', prepareEligible);
+  document.querySelectorAll('.team-column').forEach(link => {
+    link.addEventListener('focusin', () => {
+      if (link.matches(':focus-visible')) link.querySelectorAll<HTMLElement>('.pokemon-slot').forEach(prepare);
+    });
+  });
+  slots.forEach(slot => {
+    slot.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' || (event.pointerType === 'pen' && event.buttons === 0)) {
+        slot.dataset.hovered = 'true';
+        void prepare(slot);
+      }
+    });
+    slot.addEventListener('pointerleave', () => { delete slot.dataset.hovered; });
+    slot.addEventListener('pointercancel', () => { delete slot.dataset.hovered; });
+    slot.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse') delete slot.dataset.hovered;
+    });
+  });
+</script>

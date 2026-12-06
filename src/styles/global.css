@@ -187,12 +187,6 @@ h1 {
   );
   overflow: hidden;
 }
-.pokemon-slot img {
-  width: 104px;
-  height: 104px;
-  image-rendering: pixelated;
-  transition: transform 0.18s;
-}
 .slot-corner {
   position: absolute;
   bottom: 2px;
@@ -204,9 +198,6 @@ h1 {
 .team-column:focus-visible .pokemon-slot {
   border-color: #294e3a;
   background: #e9ebce;
-}
-.pokemon-slot:hover img {
-  transform: translateY(-4px);
 }
 .team-label {
   display: flex;
@@ -516,10 +507,6 @@ h3 {
   }
   .pokemon-slot {
     height: 85px;
-  }
-  .pokemon-slot img {
-    width: 80px;
-    height: 80px;
   }
   .trainer-stage {
     height: 150px;
