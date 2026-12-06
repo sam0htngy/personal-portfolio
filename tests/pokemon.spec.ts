@@ -39,7 +39,8 @@ test('keyboard focus animates each pair and preserves navigation', async ({ page
       await expect(animation).not.toHaveCSS('animation-name', 'none');
     }
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(new RegExp(`#${target}$`));
+    await expect(page).toHaveURL(baseURL + '/');
+    await expect(page.locator(`#${target}`)).toBeInViewport();
   }
 });
 
@@ -65,7 +66,8 @@ test('failed sheets preserve visible idle artwork', async ({ page }) => {
   await expect(slot.locator('img')).toHaveCSS('opacity', '1');
   await expect(slot.locator('.pokemon-animation')).toHaveCSS('animation-name', 'none');
   await slot.click();
-  await expect(page).toHaveURL(/#about$/);
+  await expect(page).toHaveURL(baseURL + '/');
+  await expect(page.locator('#about')).toBeInViewport();
 });
 
 test('without JavaScript the six idle images and links work', async ({ browser }) => {
@@ -87,7 +89,8 @@ test('touch follows the link on first tap and stays static', async ({ browser })
   const page = await context.newPage();
   await page.goto(baseURL);
   await page.locator('.pokemon-slot').first().tap();
-  await expect(page).toHaveURL(/#about$/);
+  await expect(page).toHaveURL(baseURL + '/');
+  await expect(page.locator('#about')).toBeInViewport();
   // Wait for the mobile on-load intro loop to run and finish, then confirm tapping stays static.
   await expect(page.locator('.pokemon-animation').first()).not.toHaveCSS('animation-name', 'none');
   await expect(page.locator('.pokemon-animation').first()).toHaveCSS('animation-name', 'none', { timeout: 6000 });

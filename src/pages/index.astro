@@ -21,7 +21,7 @@ const github = 'https://github.com/sam0htngy';
         <article class="trainer-card" id="card">
           <header class="card-header"><span>TRAINER CARD</span><span class="card-number">No. 001 <span aria-hidden="true">✦</span></span></header>
           <div class="card-body">
-            <div class="name-row"><span class="pokeball" aria-hidden="true"></span><h1 id="trainer-name">THOMAS NGUYEN</h1><span class="region">HOENN</span></div>
+            <div class="name-row"><span class="pokeball" aria-hidden="true"></span><h1 id="trainer-name">THOMAS NGUYEN</h1><span class="region">My first team :D</span></div>
             <div class="card-content">
               <nav class="team" aria-label="Explore my portfolio">
                 {team.map(({ label, target, pokemon, type }, index) => (
@@ -31,7 +31,7 @@ const github = 'https://github.com/sam0htngy';
                   </a>
                 ))}
               </nav>
-              <div class="trainer-portrait"><span class="portrait-label">PLAYER 01</span><div class="trainer-stage"><img src="/sprites/trainer.png" width="64" height="64" fetchpriority="high" loading="eager" alt="Placeholder Pokémon Emerald trainer sprite" /></div><span class="trainer-caption">THOMAS<span>THE ADVENTURE CONTINUES</span></span></div>
+              <div class="trainer-portrait"><span class="portrait-label">PLAYER 01</span><div class="trainer-stage"><img src="/sprites/trainer.png" width="64" height="64" fetchpriority="high" loading="eager" alt="Placeholder Pokémon Emerald trainer sprite" /></div><span class="trainer-caption">DUCKIN</span></div>
             </div>
           </div>
           <footer class="card-footer"><span>BADGES</span><div class="badges" role="group" aria-label="Pokémon Emerald gym badges">{badges.map(name => <img class="badge" src={`/sprites/badges/${name.toLowerCase()}.png`} width="16" height="16" alt={`${name} Badge`} title={`${name} Badge`} />)}</div><span class="edition">EMERALD<br />EDITION</span></footer>
@@ -40,7 +40,7 @@ const github = 'https://github.com/sam0htngy';
       <a class="scroll-cue" href="#about" aria-label="Scroll to explore About me">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
     </section>
     <div class="journal">
-      <section id="about" class="journal-section" aria-labelledby="about-title"><div class="section-number">01 / TRAINER PROFILE</div><div><h2 id="about-title">About me<span>.</span></h2><p>Hi I'm Thomas Nguyen. Currently doing a winter internship as a Product Developement Engineer Intern @ Soildigm. I'm interested in infrastructure engineering, the creation of internal tools, video games, and experimenting with the homelab.</p><div class="contact-links"><a class="text-link" href={github}>GitHub <span aria-hidden="true">↗</span></a><a class="text-link" href="https://www.linkedin.com/in/samothnguyen">LinkedIn <span aria-hidden="true">↗</span></a><a class="text-link" href="mailto:t.work1701@gmail.com">t.work1701@gmail.com <span aria-hidden="true">↗</span></a></div></div></section>
+      <section id="about" class="journal-section" aria-labelledby="about-title"><div class="section-number">01 / TRAINER PROFILE</div><div><h2 id="about-title">About me<span>.</span></h2><p>Hi I'm Thomas Nguyen. Currently doing a winter internship as a Product Developement Engineer Intern @ Soildigm. Interested in internal software development, homelabbing, and basketball.</p><div class="contact-links"><a class="text-link" href={github}>GitHub <span aria-hidden="true">↗</span></a><a class="text-link" href="https://www.linkedin.com/in/samothnguyen">LinkedIn <span aria-hidden="true">↗</span></a><a class="text-link" href="mailto:t.work1701@gmail.com">t.work1701@gmail.com <span aria-hidden="true">↗</span></a></div></div></section>
       <section id="experience" class="journal-section" aria-labelledby="experience-title">
         <div class="section-number">02 / THE JOURNEY</div>
         <div>
@@ -64,3 +64,17 @@ const github = 'https://github.com/sam0htngy';
     </div>
   </main>
 </Layout>
+
+<script>
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    target.scrollIntoView();
+  });
+</script>

@@ -1,0 +1,37 @@
+<style>
+#emerald-preview .sprites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#emerald-preview figure{margin:0;display:grid;justify-items:center;gap:8px}
+#emerald-preview .stage{height:164px;display:grid;place-items:center}
+#emerald-preview img{image-rendering:pixelated;width:auto;height:auto;max-width:156px;max-height:156px;transform:scale(2);transform-origin:center}
+#emerald-preview figcaption{color:var(--foreground);text-align:center}
+#emerald-preview .sprites{margin-top:16px}
+@media(max-width:480px){#emerald-preview .sprites{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div id="emerald-preview">
+  <button class="btn" type="button" aria-pressed="true">Pause animations</button>
+  <div class="sprites">
+    <figure><div class="stage"><img src="./emerald-sprites/sceptile.png" alt="Sceptile's animated Emerald pixel sprite"></div><figcaption>Sceptile</figcaption></figure>
+    <figure><div class="stage"><img src="./emerald-sprites/altaria.png" alt="Altaria's animated Emerald pixel sprite"></div><figcaption>Altaria</figcaption></figure>
+    <figure><div class="stage"><img src="./emerald-sprites/gardevoir.png" alt="Gardevoir's animated Emerald pixel sprite"></div><figcaption>Gardevoir</figcaption></figure>
+    <figure><div class="stage"><img src="./emerald-sprites/aggron.png" alt="Aggron's animated Emerald pixel sprite"></div><figcaption>Aggron</figcaption></figure>
+    <figure><div class="stage"><img src="./emerald-sprites/torkoal.png" alt="Torkoal's animated Emerald pixel sprite"></div><figcaption>Torkoal</figcaption></figure>
+    <figure><div class="stage"><img src="./emerald-sprites/manectric.png" alt="Manectric's animated Emerald pixel sprite"></div><figcaption>Manectric</figcaption></figure>
+  </div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('emerald-preview');
+ const button=root.querySelector('button');
+ const images=[...root.querySelectorAll('img')];
+ const animated=images.map(img=>img.src);
+ const still=images.map(img=>{const canvas=document.createElement('canvas');return {canvas,img};});
+ let playing=true;
+ function toggle(){
+  if(playing){still.forEach(({canvas,img})=>{canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;canvas.getContext('2d').drawImage(img,0,0);img.src=canvas.toDataURL();});}
+  else images.forEach((img,i)=>{img.src=animated[i];});
+  playing=!playing;button.textContent=playing?'Pause animations':'Play animations';button.setAttribute('aria-pressed',String(playing));
+ }
+ button.addEventListener('click',toggle);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches) Promise.all(images.map(img=>img.decode().catch(()=>{}))).then(()=>{if(playing)toggle();});
+})();
+</script>
