@@ -106,10 +106,11 @@ use a simple `steps()` animation only when the verified frame durations are equa
    request must never hide the fallback. Do not require a framework or animation
    package. Start loading eligible sheets after the initial idle images; skip
    animation loading on reduced-motion or touch-only sessions where practical.
-4. Drive playback through CSS selectors for slot hover and parent
+4. Drive playback through CSS selectors for pointer-tracked slot hover and parent
    `:focus-visible`, gated by readiness and `prefers-reduced-motion: no-preference`.
-   Gate pointer activation with hover capability; keyboard focus remains eligible
-   independently. Removing the active state removes the animation and resets it.
+   Track mouse/stylus hover with pointer events so touch cannot leave a sticky
+   animation on hybrid devices; keyboard focus remains eligible independently.
+   Removing the active state removes the animation and resets it.
 5. Match the current image box dimensions at each breakpoint. Scale sheet frame
    positioning with the rendered box, preserve transparency and
    `image-rendering: pixelated`, and prevent clipping of any valid animation frame.

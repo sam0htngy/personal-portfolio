@@ -26,6 +26,8 @@ the shared document layout in `src/layouts/Layout.astro`, and the styles in
 bun run check   # Astro and TypeScript checks
 bun run build   # Generate the static website in dist/
 bun run preview # Preview the production build
+bun run preview:cloudflare # Serve dist/ through local Cloudflare Workers
+bun run test    # Browser tests against dist/ (build first)
 bun audit       # Check installed dependencies for known vulnerabilities
 ```
 
@@ -50,6 +52,13 @@ The eight Hoenn gym badges use the original Pokémon Emerald trainer-card sprite
 split into transparent PNGs in `public/sprites/badges` in gym order.
 Pokémon artwork belongs to its respective owners.
 
+All six Pokémon use locally hosted Emerald sprite-sheet animations on hover and
+paired keyboard focus. Touch, reduced motion, failed animation loads, and disabled
+JavaScript retain static sprites. See [sprite sources and export instructions](assets/pokemon/README.md)
+for the pinned PokeAPI assets and conversion tests. Install the test browser once
+with `bunx playwright install chromium`, then run `bun run build && bun run test`.
+The browser suite runs against local Wrangler; it does not deploy anything.
+
 ## Status
 
 The front-page boilerplate is implemented. Add real project details, biography,
@@ -60,5 +69,5 @@ The portfolio is deployed with Cloudflare Workers Builds at
 Pushes to `main` automatically build and deploy the site from GitHub.
 
 Run `bun run build:cloudflare` locally to install from the lockfile, check Astro
-and TypeScript, and generate the static site. See [CLOUDFLARE.md](CLOUDFLARE.md)
+and TypeScript, and generate the static site. See [CLOUDFLARE.md](docs/CLOUDFLARE.md)
 for the connected repository, build settings, and deployment verification.

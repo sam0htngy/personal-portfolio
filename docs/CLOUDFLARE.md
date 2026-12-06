@@ -62,6 +62,32 @@ Local changes and feature-branch commits do not update the production site until
 they reach `main`. Add a purchased domain later under the Worker's **Settings →
 Domains & Routes**.
 
+## Pokémon animation verification and release gate
+
+`https://duckin.dev` was observed responding with HTTP 200 through Cloudflare on
+December 6, 2026. Sprite and script URLs are same-origin paths, so the built site
+works on the custom domain and Workers subdomain without hardcoded hostnames.
+
+The animation change must stay local until Thomas approves production release.
+Pushing to `main` triggers deployment; do not push or run a deployment command
+without that approval. Before an approved release, confirm the custom-domain
+mapping still targets this Worker in the dashboard. No route/DNS changes are
+needed for this static-asset feature.
+
+Safe local verification:
+
+```sh
+bun run build:cloudflare
+bun run test
+bunx wrangler deploy --dry-run
+```
+
+Browser tests use `wrangler dev --local` and cover the six sprites, focus, touch,
+reduced motion, loading failures, disabled JavaScript, responsive slot bounds,
+and requests with a `duckin.dev` Host header. These checks validate the local
+Cloudflare build; live animation verification on duckin.dev must follow the
+approved deployment.
+
 ## References
 
 - [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/)
