@@ -11,3 +11,5 @@ coverage/
 !.env.example
 *.log
 .wrangler/
+__pycache__/
+.venv-sprites/
