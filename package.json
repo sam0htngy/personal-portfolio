@@ -11,7 +11,9 @@
     "check": "astro check",
     "build": "astro build",
     "build:cloudflare": "bun install --frozen-lockfile && bun run check && bun run build",
-    "preview": "astro preview --host 0.0.0.0"
+    "preview": "astro preview --host 0.0.0.0",
+    "test": "playwright test",
+    "preview:cloudflare": "wrangler dev --local --port 8787"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -20,7 +22,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@playwright/test": "1.65.2",
     "esbuild": "^0.28.2",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "wrangler": "4.171.0"
   }
 }
